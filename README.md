@@ -31,14 +31,16 @@ Open **RStudio** and click in the **Console** (the pane showing the `>` prompt).
 ```r
 install.packages(c("remotes", "knitr", "rmarkdown"))
 ```
+Building the vignettes also requires [Pandoc](https://pandoc.org/installing.html).
+RStudio normally includes it. If you are running R outside RStudio, you may need to install Pandoc separately.
+To install taxRmatic without building the vignettes, change `build_vignettes = TRUE` to `build_vignettes = FALSE` in the command below.
+You can still run the example and read the `.Rmd` guides in the repository's `vignettes/` folder.
 
 Then install taxRmatic from GitHub:
 
 ```r
-remotes::install_github("YOUR_USERNAME/taxRmatic", build_vignettes = TRUE)
+remotes::install_github("J-Wilson-1991/taxRmatic", build_vignettes = TRUE)
 ```
-
-**Replace `YOUR_USERNAME`** with the account name in the actual GitHub address for taxRmatic. For example, a repository at `https://github.com/example-user/taxRmatic` would use `"example-user/taxRmatic"`. This example is not the project's actual address.
 
 When installation is finished, load the package:
 
@@ -72,6 +74,7 @@ The example script opens in RStudio. Its lines beginning with `#` are explanatio
 source(example_script, echo = TRUE)
 ```
 
+**Expected warnings:** The fictional dataset produces three warnings that start with “no comparison statement covers” after the taxon and specimen category. These indicate that some comparisons are not covered in the example diagnosis data. The example still writes the manuscript. If you see these warnings with your own data, check whether the missing comparisons should be added to `diagnostics.csv`.
 The example should write a file called **`taxRmatic_basic_example.md`**. This is a Markdown manuscript: it contains text and simple symbols for headings and italics, which can be converted to a Word document. To find the folder where the file was saved, run:
 
 ```r
